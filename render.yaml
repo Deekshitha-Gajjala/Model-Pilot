@@ -28,7 +28,4 @@ services:
     dockerContext: .
     envVars:
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: modelpilot-api-deekshitha
-          property: host
+        value: https://modelpilot-api-deekshitha.onrender.com
