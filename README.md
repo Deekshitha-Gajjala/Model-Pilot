@@ -4,6 +4,15 @@
 
 ModelPilot is a centralized AI Engineering Control Center for routing queries between configured language models, executing a deterministic tool-using agent, evaluating agent behavior, and monitoring persisted AI operations.
 
+## Live demo
+
+- Dashboard: [https://modelpilot-ui-deekshitha.onrender.com](https://modelpilot-ui-deekshitha.onrender.com)
+- API: [https://modelpilot-api-deekshitha.onrender.com](https://modelpilot-api-deekshitha.onrender.com)
+- API documentation: [https://modelpilot-api-deekshitha.onrender.com/docs](https://modelpilot-api-deekshitha.onrender.com/docs)
+- Health: [https://modelpilot-api-deekshitha.onrender.com/health](https://modelpilot-api-deekshitha.onrender.com/health)
+
+The free Render services may take about a minute to wake after being idle. This demo runs in mock mode.
+
 ## Problem statement
 
 AI applications need a transparent way to:
@@ -121,6 +130,8 @@ Open:
 - Dashboard: http://127.0.0.1:8501
 - Health: http://127.0.0.1:8000/health
 
+These localhost URLs are for the local development setup. Use the live demo links above to open the deployed application.
+
 ## API endpoints
 
 ### General
@@ -203,7 +214,7 @@ The root `render.yaml` defines two free Docker web services: the FastAPI backend
 1. Push the repository to GitHub.
 2. In Render, choose **New → Blueprint** and connect this repository.
 3. Review the services defined in `render.yaml` and deploy the Blueprint.
-4. Open the dashboard URL for `modelpilot-ui-deekshitha`.
+4. Open the live [ModelPilot dashboard](https://modelpilot-ui-deekshitha.onrender.com).
 
 The Blueprint uses mock mode and does not require an API key. The free plan uses ephemeral storage: SQLite history can be lost when a service restarts or redeploys, and free services may sleep while idle. Do not add a Groq key to this public deployment without first protecting the API with authentication and usage limits.
 
