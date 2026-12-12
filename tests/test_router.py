@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 
+from backend.config import settings
 from backend.main import app
 from router.classifier import classify_query_complexity
 from router.cost_calculator import estimate_cost
@@ -21,7 +22,9 @@ def test_cost_estimation_uses_model_configuration():
     assert cost == 0.13
 
 
-def test_router_api_and_history():
+def test_router_api_and_history(monkeypatch):
+    monkeypatch.setattr(settings, "model_mock_mode", True)
+
     with TestClient(app) as client:
         response = client.post(
             "/api/router/route",

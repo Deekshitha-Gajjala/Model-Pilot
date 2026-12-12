@@ -5,8 +5,9 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from frontend.api_client import get_backend_url
 
-BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+BACKEND_URL = get_backend_url()
 
 st.set_page_config(
     page_title="ModelPilot",

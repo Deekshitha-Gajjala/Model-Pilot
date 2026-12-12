@@ -196,6 +196,17 @@ Stop services:
 docker compose down
 ```
 
+## Deploy to Render
+
+The root `render.yaml` defines two free Docker web services: the FastAPI backend and Streamlit dashboard. To create them:
+
+1. Push the repository to GitHub.
+2. In Render, choose **New → Blueprint** and connect this repository.
+3. Review the services defined in `render.yaml` and deploy the Blueprint.
+4. Open the dashboard URL for `modelpilot-ui-deekshitha`.
+
+The Blueprint uses mock mode and does not require an API key. The free plan uses ephemeral storage: SQLite history can be lost when a service restarts or redeploys, and free services may sleep while idle. Do not add a Groq key to this public deployment without first protecting the API with authentication and usage limits.
+
 ## Testing
 
 Run the complete pytest suite:
